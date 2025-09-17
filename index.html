@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Python for Linear Algebra and the Finite Element Method</title>
+  <style>
+    :root{
+      --bg:#f7f9fb; --card:#ffffff; --muted:#6b7280; --accent:#2563eb;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+      --serif: Georgia, "Times New Roman", Times, serif;
+    }
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #eef2f7);
+      color:#0f172a; line-height:1.6;
+    }
+    .wrap{max-width:980px;margin:36px auto;padding:28px;}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    h1{margin:0;font-size:1.9rem}
+    .lead{color:var(--muted);margin-top:6px}
+    .card{background:var(--card);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 6px 20px rgba(15,23,42,0.06)}
+    nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    nav a{color:var(--accent);text-decoration:none;font-weight:600}
+    section h2{margin-top:0;font-size:1.25rem}
+    pre{background:#0b1220;color:#dbeafe;padding:12px;border-radius:8px;overflow:auto;font-family:var(--mono);font-size:0.92rem}
+    code{font-family:var(--mono);background:rgba(15,23,42,0.04);padding:2px 6px;border-radius:4px}
+    ul{margin:8px 0 12px 20px}
+    .small{font-size:0.92rem;color:var(--muted)}
+    .columns{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+    @media (max-width:880px){ .columns{grid-template-columns:1fr} .wrap{padding:16px} }
+    .toc{font-size:0.95rem}
+    .note{background:#fff7ed;border-left:4px solid #f59e0b;padding:10px;border-radius:6px;color:#92400e;margin:12px 0}
+    footer{color:var(--muted);font-size:0.9rem;margin-top:18px;text-align:center}
+    a.external{color:var(--accent);text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Python for Linear Algebra and the Finite Element Method</h1>
+        <div class="lead">A concise introduction to languages, libraries, and workflows used in linear algebra and FEM with a section on Google Colab.</div>
+      </div>
+    </header>
+
+    <nav class="card toc">
+      <strong>Contents:</strong>
+      <div style="margin-top:8px">
+        <a href="#intro">Introduction</a> ·
+        <a href="#linear-algebra">Linear Algebra in Python</a> ·
+        <a href="#colab">Google Colab</a> ·
+        <a href="#examples">Code Examples</a>
+      </div>
+    </nav>
+
+    <div class="columns">
+      <main>
+        <section id="intro" class="card">
+          <h2>Introduction</h2>
+          <p>
+            <strong>Python</strong> is a high-level, general-purpose programming language widely used in scientific computing, engineering, and data analysis.
+            Its readability, extensive ecosystem of libraries, and strong community support make it a popular choice for tasks such as numerical linear algebra,
+            numerical simulation, and the finite element method (FEM). Python tools (NumPy, SciPy, SymPy, Matplotlib, and domain-specific FEM libraries) enable researchers
+            and students to experiment with algorithms quickly without heavy infrastructure.
+          </p>
+        </section>
+
+        <section id="linear-algebra" class="card">
+          <h2>Linear Algebra in Python</h2>
+          <p class="small">Linear algebra is central to numerical methods. Python provides efficient, expressive tools for array-oriented computing.</p>
+
+          <h3>Key libraries</h3>
+          <ul>
+            <li><strong>NumPy</strong> — core package for arrays and matrices; provides arithmetic, linear algebra routines, broadcasting and fast vectorized operations.</li>
+            <li><strong>SciPy</strong> — builds on NumPy and adds advanced numerical routines, sparse linear algebra, solvers, and decompositions.</li>
+            <li><strong>SymPy</strong> — symbolic mathematics (useful for deriving expressions and verifying formulas).</li>
+          </ul>
+
+          <h3>Common operations (NumPy)</h3>
+          <p>Examples below use <code>numpy</code>. Import convention:</p>
+          <pre><code>import numpy as np</code></pre>
+
+          <h4>Vectors and matrices</h4>
+          <pre><code># vector
+v = np.array([1, 2, 3])
+
+# matrix (2×2)
+A = np.array([[1, 2],
+              [3, 4]])</code></pre>
+
+          <h4>Addition &amp; subtraction (elementwise)</h4>
+          <pre><code>C = A + B
+D = A - B</code></pre>
+
+          <h4>Transposition</h4>
+          <pre><code>A_T = A.T</code></pre>
+
+          <h4>Dot product (vector · vector)</h4>
+          <pre><code>dot = np.dot(v, w)
+# or using operator for 1-D arrays:
+dot = v @ w</code></pre>
+
+          <h4>Matrix–vector and matrix–matrix multiplication</h4>
+          <pre><code>Av = A.dot(v)   # or A @ v
+C = A.dot(B)      # or A @ B</code></pre>
+
+          <h4>Matrix inversion</h4>
+          <pre><code>from numpy.linalg import inv
+A_inv = inv(A)</code></pre>
+
+          <p class="note">For large or sparse systems, prefer <code>scipy.sparse</code> matrices and iterative solvers (Conjugate Gradient, BiCGSTAB, etc.) instead of dense inversion.</p>
+        </section>
+
+
+        <section id="colab" class="card">
+          <h2>Google Colab</h2>
+          <p>Google Colaboratory (<strong>Colab</strong>) is a cloud-hosted Jupyter notebook environment that runs Python in the browser. It is particularly convenient for teaching, experiments, and demonstrations in linear algebra and FEM:</p>
+
+          <ul>
+            <li>No local installation — run notebooks in the cloud.</li>
+            <li>Preinstalled scientific packages (NumPy, SciPy, Matplotlib). Additional packages can be installed with <code>!pip install</code>.</li>
+            <li>Supports free GPUs/TPUs for acceleration (helpful for large linear algebra or machine learning workloads).</li>
+            <li>Easy sharing — notebooks are persisted to Google Drive or GitHub.</li>
+          </ul>
+
+          <h4>Example — quick start in Colab</h4>
+          <pre><code># in a Colab cell
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.linalg import spsolve
+
+# small example: solve A x = b
+A = np.array([[3., 1.],
+              [1., 2.]])
+b = np.array([9., 8.])
+x = np.linalg.solve(A, b)
+print("x =", x)</code></pre>
+
+          <p class="small">Tip: to use GPU/TPU in Colab, choose <em>Runtime → Change runtime type</em>, then select GPU/TPU. For most FEM linear solvers (sparse CPU-bound), a CPU runtime is sufficient.</p>
+        </section>
+
+        <section id="examples" class="card">
+          <h2>Code examples</h2>
+          <p class="small">Below are short, self-contained snippets illustrating common operations; these work in plain Python and in Colab.</p>
+
+          <h4>NumPy linear algebra basics</h4>
+          <pre><code>import numpy as np
+
+A = np.array([[1., 2.],
+              [3., 4.]])
+B = np.array([[5., 6.],
+              [7., 8.]])
+
+# addition, subtraction
+C = A + B
+D = A - B
+
+# transpose
+A_T = A.T
+
+# dot products and matrix multiplications
+v = np.array([1., 2.])
+w = np.array([3., 4.])
+dot_vw = v @ w          # vector dot
+Av = A @ v              # matrix-vector
+C = A @ B               # matrix-matrix
+
+# inversion and solve
+from numpy.linalg import inv, solve
+A_inv = inv(A)
+x = solve(A, np.array([5., 6.]))</code></pre>
+
+          <h4>Assembling a tiny FEM 1D rod (conceptual)</h4>
+          <pre><code>import numpy as np
+# two linear elements, 3 nodes (1D), stiffness per element k = EA/L
+E, A = 210e9, 0.01
+L_total = 2.0
+n_elems = 2
+node_coords = np.linspace(0, L_total, n_elems+1)
+K = np.zeros((n_elems+1, n_elems+1))
+
+for e in range(n_elems):
+    L_e = node_coords[e+1] - node_coords[e]
+    k_e = (E*A)/L_e * np.array([[1, -1], [-1, 1]])
+    # global mapping
+    dofs = [e, e+1]
+    for i_local, I in enumerate(dofs):
+        for j_local, J in enumerate(dofs):
+            K[I, J] += k_e[i_local, j_local]
+
+# apply simple BCs and solve (example)
+f = np.zeros(n_elems+1); f[-1] = 1000.0
+# fix node 0 (u0 = 0) -> eliminate row/col or apply penalty
+K_reduced = K[1:,1:]
+f_reduced = f[1:]
+u_reduced = np.linalg.solve(K_reduced, f_reduced)
+u = np.concatenate([[0.], u_reduced])</code></pre>
+
+          <p class="small"><em>Note:</em> these snippets are intentionally small for clarity. Production FEM code should use proper sparse assembly, robust BC handling, and numerical checks.</p>
+        </section>
+      </main>
+
+      <aside>
+        <div class="card">
+          <h3>Quick references</h3>
+          <ul class="small">
+            <li><a class="external" href="https://numpy.org/" target="_blank" rel="noopener">NumPy</a> — arrays &amp; linear algebra</li>
+            <li><a class="external" href="https://www.scipy.org/" target="_blank" rel="noopener">SciPy</a> — sparse solvers &amp; numerical routines</li>
+            <li><a class="external" href="https://fenicsproject.org/" target="_blank" rel="noopener">FEniCS</a> — FEM automation</li>
+            <li><a class="external" href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> — run notebooks in the cloud</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Best practices</h3>
+          <ul class="small">
+            <li>Use vectorized NumPy operations, avoid Python loops for heavy math.</li>
+            <li>Prefer <code>scipy.sparse</code> for large FEM systems.</li>
+            <li>Validate with small, analytically solvable problems first.</li>
+            <li>Document assumptions (units, boundary conditions, mesh density).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Licensing &amp; attribution</h3>
+          <p class="small">This page is a concise, educational overview. For full library licenses and usage, see project websites linked above.</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div>Generated content — edit as needed for your wiki or documentation site.</div>
+    </footer>
+  </div>
+</body>
+</html>
